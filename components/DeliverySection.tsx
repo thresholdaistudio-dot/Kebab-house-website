@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Bike, ExternalLink } from 'lucide-react';
 
@@ -25,7 +26,7 @@ const DeliverySection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {/* Wolt Button */}
           <a 
-            href="https://wolt.com/cs/cze/olomouc/restaurant/kurdsky-kebab-jeremenkova" 
+            href="https://wolt.com/cs/cze/olomouc/restaurant/kurdsk-kebab-olomouc?utm_source=googlemapreserved&utm_campaign=kurdsk-kebab-olomouc&utm_content=66c46d7e1b48145f19367e5d&rwg_token=ACgRB3eDtWunGhXmG9bueuXXbJJd5QM4G6aZTBGuQpowiyOAw7Lk7lalLYVbhsYtprZJtHQwi2qbUvmLsS871G0lkckclTyXSg%3D%3D" 
             target="_blank" 
             rel="noopener noreferrer"
             className="group relative flex flex-col items-center justify-center py-12 px-6 rounded-3xl bg-[#009DE0] hover:bg-[#008ecb] transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(0,157,224,0.3)]"
@@ -39,7 +40,7 @@ const DeliverySection: React.FC = () => {
 
           {/* Foodora Button */}
           <a 
-            href="https://www.foodora.cz/restaurant/t0ve/kurdsky-kebab" 
+            href="https://www.foodora.cz/restaurant/dgfh/kurdsky-kebab-olomouc-dgfh?utm_campaign=google_reserve_place_order_action_CH-SEO_" 
             target="_blank" 
             rel="noopener noreferrer"
             className="group relative flex flex-col items-center justify-center py-12 px-6 rounded-3xl bg-[#D70F64] hover:bg-[#b80d56] transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(215,15,100,0.3)]"
@@ -53,7 +54,7 @@ const DeliverySection: React.FC = () => {
 
           {/* Bolt Food Button */}
           <a 
-            href="#" 
+            href="https://food.bolt.eu/en/432-olomouc/p/108970-kurdsky-kebab-olomouc/?utm_source=google_integration" 
             target="_blank" 
             rel="noopener noreferrer"
             className="group relative flex flex-col items-center justify-center py-12 px-6 rounded-3xl bg-[#34D186] hover:bg-[#2db674] transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(52,209,134,0.3)]"

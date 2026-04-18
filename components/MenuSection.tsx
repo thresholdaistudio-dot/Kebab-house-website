@@ -1,8 +1,9 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MENU_ITEMS } from '../constants';
 import { MenuItem } from '../types';
 import { ShoppingBag, ChevronDown, ChevronUp } from 'lucide-react';
+import { supabase, handleSupabaseError } from '../lib/supabase';
 
 const CATEGORIES = [
   { id: 'all', label: 'Vše' },
@@ -18,10 +19,45 @@ type CategoryId = typeof CATEGORIES[number]['id'];
 const MenuSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
   const [isExpanded, setIsExpanded] = useState(false);
+  const [items, setItems] = useState<MenuItem[]>([]);
+
+  useEffect(() => {
+    const fetchMenuItems = async () => {
+      const { data, error } = await supabase
+        .from('menu_items')
+        .select('*')
+        .order('name');
+      
+      if (error) {
+        console.error("Supabase error in MenuSection:", error);
+        setItems(MENU_ITEMS);
+      } else {
+        if (data && data.length > 0) {
+          setItems(data as MenuItem[]);
+        } else {
+          setItems(MENU_ITEMS);
+        }
+      }
+    };
+
+    fetchMenuItems();
+
+    // Realtime subscription
+    const channel = supabase
+      .channel('menu_items_section')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'menu_items' }, () => {
+        fetchMenuItems();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
 
   const filteredItems = activeCategory === 'all' 
-    ? MENU_ITEMS 
-    : MENU_ITEMS.filter(item => item.category === activeCategory);
+    ? items 
+    : items.filter(item => item.category === activeCategory);
 
   // Logic to limit items in 'All' category until expanded
   const itemsToDisplay = (activeCategory === 'all' && !isExpanded) 
@@ -104,6 +140,7 @@ const MenuSection: React.FC = () => {
                 <img 
                   src={item.image} 
                   alt={item.name} 
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-surface to-transparent opacity-60"></div>

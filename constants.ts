@@ -52,7 +52,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Rolovaný kebab v tortille, maso, salát, cibule, omáčka.',
     price: 149,
     category: 'kebab',
-    image: 'https://images.unsplash.com/photo-1626700051175-6818013e184f?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: 'k3',

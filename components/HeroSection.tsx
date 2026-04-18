@@ -77,8 +77,9 @@ const HeroSection: React.FC = () => {
             <div className="relative z-10 animate-float">
               <div className="rounded-[2rem] overflow-hidden shadow-2xl border border-gray-800 relative bg-brand-surface">
                 <img 
-                  src="https://picsum.photos/800/800?random=99" 
-                  alt="Delicious Kebab Plate" 
+                  src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=1000&w=1000&auto=format&fit=crop" 
+                  alt="Čerstvý Dürüm Kebab" 
+                  referrerPolicy="no-referrer"
                   className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-darker/60 to-transparent pointer-events-none"></div>

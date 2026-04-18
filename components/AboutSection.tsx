@@ -45,13 +45,15 @@ const AboutSection: React.FC = () => {
           <div className="relative">
             <div className="grid grid-cols-2 gap-4">
               <img 
-                src="https://picsum.photos/400/600?random=20" 
-                alt="Interior" 
+                src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600&auto=format&fit=crop" 
+                alt="Restaurace interiér" 
+                referrerPolicy="no-referrer"
                 className="rounded-3xl object-cover h-64 md:h-80 w-full transform translate-y-8"
               />
               <img 
-                src="https://picsum.photos/400/600?random=21" 
-                alt="Chef" 
+                src="https://images.unsplash.com/photo-1512152272829-e3139592d56f?q=80&w=600&auto=format&fit=crop" 
+                alt="Příprava jídla" 
+                referrerPolicy="no-referrer"
                 className="rounded-3xl object-cover h-64 md:h-80 w-full"
               />
             </div>

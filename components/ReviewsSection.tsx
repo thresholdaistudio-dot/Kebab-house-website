@@ -1,9 +1,45 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Star } from 'lucide-react';
 import { REVIEWS } from '../constants';
+import { supabase } from '../lib/supabase';
+import { Review } from '../types';
 
 const ReviewsSection: React.FC = () => {
+  const [reviews, setReviews] = useState<Review[]>([]);
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      const { data, error } = await supabase
+        .from('reviews')
+        .select('*');
+      
+      if (error) {
+        console.error("Supabase error in ReviewsSection:", error);
+        setReviews(REVIEWS);
+      } else {
+        if (data && data.length > 0) {
+          setReviews(data as Review[]);
+        } else {
+          setReviews(REVIEWS);
+        }
+      }
+    };
+
+    fetchReviews();
+
+    const channel = supabase
+      .channel('reviews_section')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'reviews' }, () => {
+        fetchReviews();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
+
   return (
     <section id="reviews" className="py-12 md:py-20 bg-brand-darker overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,10 +51,8 @@ const ReviewsSection: React.FC = () => {
           <div className="flex items-center gap-1">
              <div className="flex gap-0.5">
                {[...Array(4)].map((_, i) => (
-                 /* Fix: Removed invalid md:size prop and replaced with responsive tailwind classes */
                  <Star key={i} className="text-brand-orange fill-brand-orange md:w-6 md:h-6" size={18} />
                ))}
-               {/* Fix: Removed invalid md:size prop and replaced with responsive tailwind classes */}
                <Star className="text-brand-orange fill-brand-orange opacity-80 md:w-6 md:h-6" size={18} />
              </div>
              <span className="text-white font-bold ml-2 text-sm md:text-lg">4.8/5</span>
@@ -27,14 +61,13 @@ const ReviewsSection: React.FC = () => {
 
         {/* Grid - 2 columns on mobile */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-          {REVIEWS.map((review) => (
+          {reviews.map((review) => (
             <div 
               key={review.id} 
               className="bg-brand-surface p-3 md:p-6 rounded-xl md:rounded-2xl border border-gray-800 relative flex flex-col"
             >
               <div className="flex gap-0.5 mb-2 md:mb-4">
                 {[...Array(5)].map((_, i) => (
-                  /* Fix: Removed invalid md:size prop and replaced with responsive tailwind classes */
                   <Star 
                     key={i} 
                     size={10} 

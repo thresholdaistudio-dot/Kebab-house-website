@@ -1,15 +1,50 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { supabase } from '../lib/supabase';
+
+const DEFAULT_IMAGES = [
+  'https://images.unsplash.com/photo-1561651823-34feb02250e4?q=80&w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1626700051175-6818013e184f?q=80&w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1619894991209-9f9394627ec7?q=80&w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=600&auto=format&fit=crop',
+];
 
 const GallerySection: React.FC = () => {
-  const images = [
-    'https://picsum.photos/400/300?random=30',
-    'https://picsum.photos/300/400?random=31',
-    'https://picsum.photos/400/400?random=32',
-    'https://picsum.photos/400/300?random=33',
-    'https://picsum.photos/300/400?random=34',
-    'https://picsum.photos/400/300?random=35',
-  ];
+  const [images, setImages] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      const { data, error } = await supabase
+        .from('gallery_images')
+        .select('src');
+      
+      if (error) {
+        console.error("Supabase error in GallerySection:", error);
+        setImages(DEFAULT_IMAGES);
+      } else {
+        if (data && data.length > 0) {
+          setImages(data.map(img => img.src));
+        } else {
+          setImages(DEFAULT_IMAGES);
+        }
+      }
+    };
+
+    fetchImages();
+
+    const channel = supabase
+      .channel('gallery_images_section')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'gallery_images' }, () => {
+        fetchImages();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
 
   return (
     <section id="gallery" className="py-12 md:py-20 bg-brand-dark scroll-mt-24">
@@ -25,6 +60,7 @@ const GallerySection: React.FC = () => {
               <img 
                 src={src} 
                 alt={`Gallery ${idx}`} 
+                referrerPolicy="no-referrer"
                 className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
