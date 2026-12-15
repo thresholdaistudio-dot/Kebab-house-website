@@ -31,7 +31,7 @@ const HeroSection: React.FC = () => {
           <div className="order-2 lg:order-1 space-y-6 md:space-y-8 text-center lg:text-left">
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-brand-surface border border-gray-800 text-brand-orange text-xs font-bold uppercase tracking-wider mb-2">
               <span className="w-2 h-2 rounded-full bg-brand-orange mr-2 animate-pulse"></span>
-              Nejlepší ve městě
+              U hlavního nádraží
             </div>
             
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight">
@@ -42,7 +42,7 @@ const HeroSection: React.FC = () => {
             </h1>
             
             <p className="text-gray-400 text-base md:text-xl max-w-lg mx-auto lg:mx-0 leading-relaxed">
-              Tradiční receptura, čerstvé suroviny a láska k jídlu. Přijďte ochutnat ten pravý zážitek do centra Olomouce.
+              Kebab, burgery a boxy kousek od hlavního nádraží v Olomouci. Přijďte se najíst, vezměte si jídlo s sebou, nebo si ho nechte dovézt.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center lg:justify-start">
@@ -78,7 +78,7 @@ const HeroSection: React.FC = () => {
               <div className="rounded-[2rem] overflow-hidden shadow-2xl border border-gray-800 relative bg-brand-surface">
                 <img 
                   src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=1000&w=1000&auto=format&fit=crop" 
-                  alt="Čerstvý Dürüm Kebab" 
+                  alt="Dürüm kebab" 
                   referrerPolicy="no-referrer"
                   className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
                 />
@@ -90,8 +90,8 @@ const HeroSection: React.FC = () => {
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase font-bold">Záruka kvality</p>
-                  <p className="text-white font-bold text-sm">100% Halal</p>
+                  <p className="text-xs text-gray-400 uppercase font-bold">Najdete nás</p>
+                  <p className="text-white font-bold text-sm">U hlavního nádraží</p>
                 </div>
               </div>
 
@@ -100,8 +100,8 @@ const HeroSection: React.FC = () => {
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase font-bold">Rychlost</p>
-                  <p className="text-white font-bold text-sm">Rozvoz do 30 min</p>
+                  <p className="text-xs text-gray-400 uppercase font-bold">Rozvoz</p>
+                  <p className="text-white font-bold text-sm">Wolt · Foodora · Bolt</p>
                 </div>
               </div>
             </div>

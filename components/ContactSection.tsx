@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail } from 'lucide-react';
+import { Phone } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
   return (
@@ -12,7 +12,7 @@ const ContactSection: React.FC = () => {
               KEBAB<span className="text-brand-orange">HOUSE</span>
             </h4>
             <p className="text-gray-400 max-w-sm mb-6">
-              Nejlepší kebab ve městě, připravovaný s láskou a těmi nejčerstvějšími surovinami. Přijďte ochutnat rozdíl.
+              Kebab, burgery a boxy na Jeremenkově, kousek od hlavního nádraží v Olomouci.
             </p>
           </div>
 
@@ -23,12 +23,6 @@ const ContactSection: React.FC = () => {
                 <a href="tel:775228697" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
                   <Phone size={18} className="text-brand-orange" />
                   +420 775 228 697
-                </a>
-              </li>
-              <li>
-                <a href="mailto:info@kebabhouse.cz" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
-                  <Mail size={18} className="text-brand-orange" />
-                  info@kebabhouse.cz
                 </a>
               </li>
             </ul>

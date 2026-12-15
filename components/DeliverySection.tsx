@@ -16,7 +16,7 @@ const DeliverySection: React.FC = () => {
           </div>
           <h2 className="text-4xl md:text-5xl font-heading font-extrabold text-white mb-6">
             Nechte si dovézt <br />
-            <span className="text-brand-orange">ten nejlepší kebab v Olomouci</span>
+            <span className="text-brand-orange">kebab až domů</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Nemáte cestu kolem? Nevadí. Objednejte si přes svou oblíbenou aplikaci a my se postaráme o zbytek. Klikněte níže pro objednání.

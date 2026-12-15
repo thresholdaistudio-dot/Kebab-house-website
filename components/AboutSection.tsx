@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Wifi, CreditCard, Leaf } from 'lucide-react';
+import { Utensils, ShoppingBag, Bike } from 'lucide-react';
 
 const AboutSection: React.FC = () => {
   return (
@@ -19,25 +19,25 @@ const AboutSection: React.FC = () => {
             
             <div className="space-y-4 text-gray-400 leading-relaxed">
               <p>
-                Kebab House Olomouc vznikl z vášně pro kvalitní tureckou kuchyni. Naším cílem není jen nasytit, ale nabídnout gastronomický zážitek i v rámci fast-foodu.
+                Kebab House je kebab na Jeremenkově, kousek od hlavního nádraží v Olomouci. Děláme kebab v chlebu, dürüm, kebab talíř, burgery i boxy.
               </p>
               <p>
-                Každé ráno připravujeme čerstvé saláty, marinujeme maso podle tajné rodinné receptury a pečeme vlastní chléb. Věříme, že poctivost se v jídle pozná.
+                Najíst se můžete přímo u nás, vzít si jídlo s sebou, nebo si ho objednat domů přes Wolt, Foodoru nebo Bolt Food.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-4">
               <div className="flex flex-col items-center p-4 bg-brand-surface rounded-2xl border border-gray-800 text-center">
-                <Leaf className="text-green-500 mb-2" />
-                <span className="text-xs font-bold text-gray-300">Z ověřených<br/>surovin</span>
+                <Utensils className="text-green-500 mb-2" />
+                <span className="text-xs font-bold text-gray-300">Jídlo<br/>na místě</span>
               </div>
               <div className="flex flex-col items-center p-4 bg-brand-surface rounded-2xl border border-gray-800 text-center">
-                <Wifi className="text-brand-orange mb-2" />
-                <span className="text-xs font-bold text-gray-300">Free<br/>Wi-Fi</span>
+                <ShoppingBag className="text-brand-orange mb-2" />
+                <span className="text-xs font-bold text-gray-300">Jídlo<br/>s sebou</span>
               </div>
               <div className="flex flex-col items-center p-4 bg-brand-surface rounded-2xl border border-gray-800 text-center">
-                <CreditCard className="text-brand-red mb-2" />
-                <span className="text-xs font-bold text-gray-300">Platba<br/>Kartou</span>
+                <Bike className="text-brand-red mb-2" />
+                <span className="text-xs font-bold text-gray-300">Rozvoz<br/>domů</span>
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { Flame, Clock, Truck, Leaf, Wifi, CreditCard, Star } from 'lucide-react';
+import { Flame, ShoppingBag, Truck, MapPin } from 'lucide-react';
 import { Feature, MenuItem, Review, NavLink } from './types';
 
 export const NAV_LINKS: NavLink[] = [
@@ -12,27 +12,27 @@ export const NAV_LINKS: NavLink[] = [
 export const FEATURES: Feature[] = [
   {
     id: '1',
-    icon: Leaf,
-    title: 'Čerstvé suroviny',
-    description: 'Používáme pouze čerstvou zeleninu a kvalitní maso od lokálních dodavatelů.',
+    icon: MapPin,
+    title: 'U hlavního nádraží',
+    description: 'Najdete nás na Jeremenkově, pár kroků od hlavního nádraží.',
   },
   {
     id: '2',
     icon: Flame,
     title: 'Grilované maso',
-    description: 'Autentická chuť díky tradiční metodě grilování na vertikálním rožni.',
+    description: 'Maso grilované na vertikálním rožni.',
   },
   {
     id: '3',
-    icon: Clock,
-    title: 'Rychlá příprava',
-    description: 'Váš oběd nebo večeři připravíme bleskově, abyste nečekali.',
+    icon: ShoppingBag,
+    title: 'Na místě i s sebou',
+    description: 'Najíst se můžete u nás, nebo si jídlo vezměte s sebou.',
   },
   {
     id: '4',
     icon: Truck,
     title: 'Rozvoz po Olomouci',
-    description: 'Doručíme vám jídlo až ke dveřím, horké a chutné.',
+    description: 'Objednávejte přes Wolt, Foodoru nebo Bolt Food.',
   },
 ];
 
@@ -40,11 +40,10 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'k1',
     name: 'Döner Kebab v chlebu',
-    description: 'Tradiční turecký chléb, maso dle výběru, čerstvá zelenina, omáčka.',
+    description: 'Chléb, maso dle výběru, zelenina, omáčka.',
     price: 139,
     category: 'kebab',
     image: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?q=80&w=800&auto=format&fit=crop',
-    tags: ['Best Seller'],
   },
   {
     id: 'k2',
@@ -69,7 +68,6 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 179,
     category: 'burger',
     image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop',
-    tags: ['Novinka'],
   },
   {
     id: 'b2',

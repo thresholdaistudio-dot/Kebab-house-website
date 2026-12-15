@@ -23,7 +23,7 @@ const LocationSection: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <p className="text-gray-500 text-[8px] md:text-sm mb-0.5 uppercase">Adresa</p>
-                    <p className="text-white font-bold text-[10px] md:text-lg leading-tight truncate">Jeremenkova 1191/40b</p>
+                    <p className="text-white font-bold text-[10px] md:text-lg leading-tight truncate">Jeremenkova 103/23</p>
                   </div>
                 </div>
 
@@ -59,7 +59,7 @@ const LocationSection: React.FC = () => {
             </div>
 
             <a 
-              href="https://www.google.com/maps/dir/?api=1&destination=Jeremenkova+1191/40b,+Olomouc"
+              href="https://www.google.com/maps/dir/?api=1&destination=Jeremenkova+103/23,+Olomouc"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 md:mt-8 w-full bg-white hover:bg-gray-200 text-brand-darker font-bold py-2 md:py-3 rounded-lg md:rounded-xl text-[10px] md:text-base transition-colors flex items-center justify-center gap-1.5 md:gap-2"

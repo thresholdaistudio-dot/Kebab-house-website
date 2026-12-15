@@ -55,7 +55,7 @@ const ReviewsSection: React.FC = () => {
                ))}
                <Star className="text-brand-orange fill-brand-orange opacity-80 md:w-6 md:h-6" size={18} />
              </div>
-             <span className="text-white font-bold ml-2 text-sm md:text-lg">4.8/5</span>
+             <span className="text-white font-bold ml-2 text-sm md:text-lg">4,7/5</span>
           </div>
         </div>
 
