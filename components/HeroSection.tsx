@@ -1,8 +1,17 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapPin, Clock, ArrowRight } from 'lucide-react';
+import { useObsah } from '../contexts/ObsahContext';
+import { dnesniDoba, souhrnDoby } from '../obsah';
 
 const HeroSection: React.FC = () => {
+  const obsah = useObsah();
+  // Při prvním vykreslení (i při buildu) souhrn celého týdne, po načtení v prohlížeči dnešní doba.
+  const [dnes, setDnes] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    setDnes(dnesniDoba(obsah.oteviraciDoba));
+  }, [obsah.oteviraciDoba]);
+
   const scrollToSection = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     const element = document.getElementById(id);
@@ -64,7 +73,7 @@ const HeroSection: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 md:gap-6 pt-4 text-xs md:text-sm text-gray-500 font-medium justify-center lg:justify-start">
               <div className="flex items-center justify-center gap-2">
                 <Clock className="text-brand-orange" size={16} />
-                <span>Otevřeno Dnes: 09:00 - 24:00</span>
+                <span>{dnes === undefined ? souhrnDoby(obsah.oteviraciDoba) : dnes === null ? 'Dnes zavřeno' : `Otevřeno Dnes: ${dnes}`}</span>
               </div>
               <div className="flex items-center justify-center gap-2">
                 <MapPin className="text-brand-red" size={16} />
@@ -77,7 +86,7 @@ const HeroSection: React.FC = () => {
             <div className="relative z-10 animate-float">
               <div className="rounded-[2rem] overflow-hidden shadow-2xl border border-gray-800 relative bg-brand-surface">
                 <img 
-                  src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=1000&w=1000&auto=format&fit=crop" 
+                  src={obsah.heroFoto} 
                   alt="Dürüm kebab" 
                   referrerPolicy="no-referrer"
                   className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"

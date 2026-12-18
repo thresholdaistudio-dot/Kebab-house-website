@@ -84,7 +84,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Maso a hranolky v krabičce, ideální na cestu.',
     price: 119,
     category: 'box',
-    image: 'https://images.unsplash.com/photo-1619894991209-9f9394627ec7?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: 's1',
@@ -149,8 +149,4 @@ export const REVIEWS: Review[] = [
     text: 'Velmi chutný kuřecí kebab. Krásný nový interiér. Změna z "nádražního pajzlu" na pěknou restauraci. Otevírací doba, denně od 9:00 do 0:00.',
     date: 'Před rokem'
   }
-];
-
-export const OPENING_HOURS = [
-  { day: 'Pondělí - Neděle', hours: '09:00 - 24:00' },
 ];

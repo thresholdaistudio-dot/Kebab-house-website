@@ -1,10 +1,12 @@
 
 import React from 'react';
 import { MapPin, Navigation, Bus } from 'lucide-react';
-import { OPENING_HOURS } from '../constants';
+import { useObsah } from '../contexts/ObsahContext';
+import { seskupitDoby } from '../obsah';
 import PopularTimes from './PopularTimes';
 
 const LocationSection: React.FC = () => {
+  const OPENING_HOURS = seskupitDoby(useObsah().oteviraciDoba);
   return (
     <section id="location" className="py-12 md:py-20 bg-brand-dark scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,123 +1,33 @@
-
 <!DOCTYPE html>
 <html lang="cs" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kebab House Olomouc</title>
-    <script>
-      (function() {
-        try {
-          const original = Object.defineProperty;
-          Object.defineProperty = function(obj, prop, descriptor) {
-            try {
-              if (prop === 'solana' && obj === window) {
-                console.debug('Prevented solana redefinition');
-                return obj;
-              }
-            } catch (e) {}
-            return original.apply(this, arguments);
-          };
-        } catch (e) {}
-      })();
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Kurdský kebab Olomouc u hlavního nádraží | Kebab House, Jeremenkova 103/23</title>
+    <meta name="description" content="Kurdský kebab na Jeremenkově 103/23 v Olomouci, pár kroků od hlavního nádraží. Kebab v chlebu, dürüm, talíř i boxy, na místě i s sebou, rozvoz přes Wolt, Foodoru a Bolt Food. __DOBA__. Tel. 775 228 697." />
+    <link rel="canonical" href="__URL__/" />
+    <meta name="theme-color" content="#0E0E10" />
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Kebab House Olomouc" />
+    <meta property="og:title" content="Kurdský kebab Olomouc u hlavního nádraží" />
+    <meta property="og:description" content="Jeremenkova 103/23, Olomouc. __DOBA__. Na místě, s sebou i rozvoz přes Wolt, Foodoru a Bolt Food." />
+    <meta property="og:url" content="__URL__/" />
+    <meta property="og:image" content="__OG_IMAGE__" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="CZ-71" />
+    <meta name="geo.placename" content="Olomouc" />
+    <meta name="geo.position" content="49.5918428;17.2784381" />
+    <meta name="ICBM" content="49.5918428, 17.2784381" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                dark: '#0E0E10',
-                darker: '#080809',
-                orange: '#F97316',
-                red: '#EF4444',
-                beige: '#E5E5E5',
-                surface: '#18181B'
-              }
-            },
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              heading: ['Poppins', 'sans-serif'],
-              alt: ['Montserrat', 'sans-serif'],
-            },
-            animation: {
-              'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
-              'bounce-slow': 'bounce 3s infinite',
-            },
-            keyframes: {
-              shake: {
-                '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
-                '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
-                '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
-                '40%, 60%': { transform: 'translate3d(4px, 0, 0)' },
-              }
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-      body {
-        background-color: #0E0E10;
-        color: #E5E5E5;
-      }
-      /* Hide scrollbar for Chrome, Safari and Opera */
-      .no-scrollbar::-webkit-scrollbar {
-          display: none;
-      }
-      /* Hide scrollbar for IE, Edge and Firefox */
-      .no-scrollbar {
-          -ms-overflow-style: none;  /* IE and Edge */
-          scrollbar-width: none;  /* Firefox */
-      }
-
-      @keyframes particle-out {
-        0% { transform: translate(0, 0) scale(1); opacity: 1; }
-        100% { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) scale(0); opacity: 0; }
-      }
-      .particle {
-        position: absolute;
-        pointer-events: none;
-        border-radius: 50%;
-        animation: particle-out 0.8s ease-out forwards;
-      }
-
-      @keyframes fly-to-btn {
-        0% { transform: scaleX(0); opacity: 0; width: 0; }
-        20% { opacity: 1; width: 40px; }
-        100% { 
-          transform: translate(var(--target-x), var(--target-y)) scaleX(1); 
-          opacity: 0; 
-          width: 80px;
-        }
-      }
-
-      @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
-      }
-      .animate-float {
-        animation: float 4s ease-in-out infinite;
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+    <script type="application/ld+json" id="ld-restaurace">__LD_JSON__</script>
+  </head>
   <body>
-    <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <div id="root"><!--app--></div>
+    <script type="application/json" id="obsah-build">__OBSAH__</script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

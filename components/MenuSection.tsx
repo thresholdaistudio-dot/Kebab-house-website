@@ -1,9 +1,8 @@
 
-import React, { useState, useEffect } from 'react';
-import { MENU_ITEMS } from '../constants';
+import React, { useState } from 'react';
 import { MenuItem } from '../types';
 import { ShoppingBag, ChevronDown, ChevronUp } from 'lucide-react';
-import { supabase, handleSupabaseError } from '../lib/supabase';
+import { useObsah } from '../contexts/ObsahContext';
 
 const CATEGORIES = [
   { id: 'all', label: 'Vše' },
@@ -19,41 +18,7 @@ type CategoryId = typeof CATEGORIES[number]['id'];
 const MenuSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
   const [isExpanded, setIsExpanded] = useState(false);
-  const [items, setItems] = useState<MenuItem[]>([]);
-
-  useEffect(() => {
-    const fetchMenuItems = async () => {
-      const { data, error } = await supabase
-        .from('menu_items')
-        .select('*')
-        .order('name');
-      
-      if (error) {
-        console.error("Supabase error in MenuSection:", error);
-        setItems(MENU_ITEMS);
-      } else {
-        if (data && data.length > 0) {
-          setItems(data as MenuItem[]);
-        } else {
-          setItems(MENU_ITEMS);
-        }
-      }
-    };
-
-    fetchMenuItems();
-
-    // Realtime subscription
-    const channel = supabase
-      .channel('menu_items_section')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'menu_items' }, () => {
-        fetchMenuItems();
-      })
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
+  const items: MenuItem[] = useObsah().menu;
 
   const filteredItems = activeCategory === 'all' 
     ? items 
@@ -137,12 +102,16 @@ const MenuSection: React.FC = () => {
           {itemsToDisplay.map((item) => (
             <div key={item.id} className="group bg-brand-surface border border-gray-800 rounded-2xl md:rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-brand-orange/10 transition-all duration-300">
               <div className="relative h-32 md:h-56 overflow-hidden">
+                {item.image && (
                 <img 
                   src={item.image} 
                   alt={item.name} 
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-surface to-transparent opacity-60"></div>
                 
                 {/* Tags - smaller on mobile */}

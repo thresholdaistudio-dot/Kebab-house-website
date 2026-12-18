@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
           <p className="text-gray-700 text-sm">
             Website created by <span className="text-brand-orange">Jakub Navrátil</span>
           </p>
-          <a href="/admin" className="text-gray-800 hover:text-gray-600 text-[10px] transition-colors">Admin</a>
+          <a href="/admin/" rel="nofollow" className="text-gray-800 hover:text-gray-600 text-[10px] transition-colors">Admin</a>
         </div>
       </div>
     </footer>

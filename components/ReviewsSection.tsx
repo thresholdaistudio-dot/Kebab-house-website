@@ -1,44 +1,11 @@
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Star } from 'lucide-react';
 import { REVIEWS } from '../constants';
-import { supabase } from '../lib/supabase';
 import { Review } from '../types';
 
 const ReviewsSection: React.FC = () => {
-  const [reviews, setReviews] = useState<Review[]>([]);
-
-  useEffect(() => {
-    const fetchReviews = async () => {
-      const { data, error } = await supabase
-        .from('reviews')
-        .select('*');
-      
-      if (error) {
-        console.error("Supabase error in ReviewsSection:", error);
-        setReviews(REVIEWS);
-      } else {
-        if (data && data.length > 0) {
-          setReviews(data as Review[]);
-        } else {
-          setReviews(REVIEWS);
-        }
-      }
-    };
-
-    fetchReviews();
-
-    const channel = supabase
-      .channel('reviews_section')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'reviews' }, () => {
-        fetchReviews();
-      })
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
+  const reviews: Review[] = REVIEWS;
 
   return (
     <section id="reviews" className="py-12 md:py-20 bg-brand-darker overflow-hidden scroll-mt-24">
