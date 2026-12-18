@@ -99,6 +99,8 @@ const Navbar: React.FC = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? 'Zavřít menu' : 'Otevřít menu'}
+              aria-expanded={isOpen}
               className="text-gray-300 hover:text-white p-2 focus:outline-none"
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}

@@ -14,9 +14,9 @@ const USPSection: React.FC = () => {
                 <div className="w-10 h-10 md:w-14 md:h-14 bg-brand-darker rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6 group-hover:bg-brand-orange transition-colors duration-300">
                   <Icon className="text-brand-orange group-hover:text-white transition-colors duration-300" size={20} />
                 </div>
-                <h3 className="text-sm md:text-xl font-heading font-bold text-white mb-2 md:mb-3">
+                <h2 className="text-sm md:text-xl font-heading font-bold text-white mb-2 md:mb-3">
                   {feature.title}
-                </h3>
+                </h2>
                 <p className="text-gray-500 md:text-gray-400 text-[10px] md:text-sm leading-tight md:leading-relaxed">
                   {feature.description}
                 </p>
